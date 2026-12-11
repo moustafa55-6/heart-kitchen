@@ -66,6 +66,7 @@ input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid 
 input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--ac);flex:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .row input:not([type=time]){flex:1;min-width:120px}
+.cols .row input:not([type=time]):not([type=checkbox]){flex:1 1 100%}
 .inl{display:flex;gap:8px;align-items:center;flex:1;font-size:.92rem;color:var(--mu)}
 .inl input{width:110px;flex:none}
 .check{display:flex;gap:10px;align-items:center;margin:12px 0 4px;cursor:pointer}

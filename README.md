@@ -4,6 +4,40 @@ A heart-friendly recipe companion for traditional Syrian dishes, built for peopl
 
 > ⚠️ General guidance only. This app does not replace your cardiologist or dietitian.
 
+## Screenshots
+
+### Home and search
+![Home page with search, in English with Arabic search support](screenshots/01-home.png)
+
+Search works in English and Arabic.
+![Arabic search in the hero](screenshots/03-search-arabic.png)
+
+### Recipes with live filtering
+![Recipe cards with vitamin K and sodium badges](screenshots/02-recipes.png)
+![Live search filtering the recipe list](screenshots/03b-live-search.png)
+
+### Recipe detail: why it is heart-friendly
+![Recipe detail with ingredients, method, heart-friendly changes and vitamin K note](screenshots/04-recipe-detail.png)
+
+### Day planner
+![Day planner with breakfast, lunch, dinner, dessert and total sodium](screenshots/05-day-planner.png)
+
+### Daily trackers: sodium, medicines, blood pressure
+![Sodium counter, medicine tick-list and blood pressure log](screenshots/06-trackers.png)
+
+### Shopping list from favorites
+![Shopping list built from saved recipes](screenshots/07-shopping-list.png)
+
+### Heart Health Guide
+![Heart Health Guide explaining sodium, saturated fat, vitamin K and emergencies](screenshots/08-health-guide.png)
+
+### Dark mode and mobile
+![Dark mode](screenshots/09-dark-mode.png)
+
+<img src="screenshots/10-mobile.png" alt="Mobile layout" width="320">
+
+> The tracker screenshots use sample demo entries only.
+
 ## Features
 - **28 heart-friendly Syrian recipes**: low sodium, no heavy saturated fat, baked or boiled instead of fried
 - **Vitamin K and blood-thinner badges** on every dish, with plain-English explanations
