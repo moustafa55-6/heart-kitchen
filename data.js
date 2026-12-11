@@ -1,61 +1,49 @@
-// بيانات الأكلات: لإضافة أكلة جديدة أضف سطراً في المصفوفة N
-var D=[
-{n:"كبة مشوية بالفرن",e:"🥙",k:"كبه كبة kibbeh kebbe",v:"low",s:180,
-i:["300 غ لحم بقر قليل الدهن (أو صدر دجاج) مفروم ناعماً","كوب برغل ناعم منقوع","بصلة مبشورة","ملعقة كبيرة زيت زيتون","كمون وفلفل أسود وقرفة بدون ملح","للحشوة: بصل وجوز مفروم"],
-t:["اعجن اللحم مع البرغل والبصل والبهارات حتى يتماسك.","افرد نصف العجين في صينية، ضع الحشوة، ثم غطّه بالنصف الآخر.","قطّعها، ادهنها بقليل زيت الزيتون، واخبزها 200° لمدة 30 دقيقة."],
-c:["الخَبز بدل القلي لإزالة الدهون المشبعة","لحم قليل الدهن بدل السمنة والدهن الحيواني","بدون ملح مع بهارات عطرية"]},
-{n:"مجدرة",e:"🍲",k:"مجدره مجدرة mujaddara",v:"low",s:120,
-i:["كوب عدس","نصف كوب برغل خشن أو رز بني","بصلتان","ملعقة كبيرة زيت زيتون","كمون وفلفل أسود"],
-t:["اسلق العدس 15 دقيقة ثم أضف البرغل واتركه حتى ينضج.","قطّع البصل وحمّره بقليل الزيت على نار هادئة حتى يصبح ذهبياً.","قدّمها مع سلطة خيار ولبن قليل الدسم."],
-c:["بصل مكرمل بملعقة زيت بدل القلي العميق","بدون ملح مع كمون وفلفل","ألياف عالية مفيدة للقلب"]},
-{n:"فتوش",e:"🥗",k:"فتوش fattoush",v:"med",s:90,
-i:["خس وخيار وطماطم وفجل","نصف رغيف خبز أسمر","سماق وعصير ليمون","ملعقة زيت زيتون","القليل من النعناع"],
-t:["قطّع الخضار وضعها في وعاء.","حمّص الخبز في الفرن حتى يقرمش.","اخلط الليمون والسماق والزيت وصبّه على الخضار قبل التقديم."],
-c:["خبز محمّص بالفرن بدل المقلي","بدون ملح، والسماق يعطي الطعم الحامض","ثبّت كمية الخس والنعناع يومياً (فيتامين K)"]},
-{n:"تبولة",e:"🌿",k:"تبوله تبولة tabbouleh tabouli",v:"high",s:60,
-i:["حزمة بقدونس صغيرة","طماطم وبصل أخضر","ملعقتان برغل ناعم","ليمون وملعقة زيت زيتون","نعناع قليل"],
-t:["انقع البرغل بعصير الليمون وعصير الطماطم.","فرم البقدونس والخضار واخلطها مع البرغل والزيت.","قدّمها طازجة."],
-c:["بدون ملح","خفّضنا كمية البقدونس لأنه غني بفيتامين K","لا تزد الكمية فجأة، وثبّتها مع طبيبك"]},
-{n:"فاصولياء بالزيت",e:"🫘",k:"فاصوليا فاصولياء لوبيا fasolia",v:"med",s:110,
-i:["500 غ فاصولياء خضراء","بصلة وفصّان ثوم","3 حبات طماطم","ملعقة زيت زيتون","فلفل أسود وبهار حلو"],
-t:["حمّر البصل بقليل الزيت ثم أضف الثوم.","أضف الفاصولياء والطماطم وكوب ماء.","اتركها على نار هادئة 30 دقيقة ثم قدّمها مع رز بني."],
-c:["نباتية خالية من الدهون المشبعة","بدون ملح مع الطماطم الطازجة","الثوم بكمية قليلة فقط"]},
-{n:"شيش برك بلبن",e:"🥟",k:"شيش برك shish barak شيشبرك",v:"med",s:200,
-i:["عجين قمح كامل","200 غ لحم قليل الدهن وبصل","كوب ونصف لبن قليل الدسم","نشا قليلة","كزبرة جافة"],
-t:["حضّر الحشوة وشكّل الأقراص.","اخبزها في الفرن ولا تقلها.","سخّن اللبن مع النشا وأضف الأقراص قبل التقديم."],
-c:["خبز العجين بدل القلي","لبن قليل الدسم بدل الكامل","بدون ملح والكزبرة بكمية قليلة"]},
-{n:"ملوخية بالدجاج",e:"🍗",k:"ملوخيه ملوخية mulukhiyah molokhia",v:"high",s:130,
-i:["200 غ ملوخية مفرومة","صدر دجاج بدون جلد","بصلة وفصّان ثوم","كزبرة جافة وليمون","ملعقة زيت زيتون"],
-t:["اسلق الدجاج بدون ملح.","حمّر الثوم والكزبرة بالزيت وأضفها للملوخية.","أضف المرق وقدّمها مع رز."],
-c:["دجاج بدون جلد","بدون ملح","الملوخية غنية جداً بفيتامين K، فالكمية يحددها طبيبك"]},
-{n:"فريكة بالدجاج",e:"🍛",k:"فريكه فريكة freekeh",v:"low",s:140,
-i:["كوب فريكة","صدر دجاج بدون جلد","بصلة وقرفة وهال","لوز مشوي قليل","ملعقة زيت زيتون"],
-t:["اسلق الدجاج بدون ملح وأخرج المرق.","حمّر البصل بقليل الزيت وأضف الفريكة.","اسكب المرق واتركها 40 دقيقة ثم زيّنها باللوز."],
-c:["تفتح الشهية بدون سمنة","مرق منزلي بدون ملح","ألياف عالية"]}
+// Recipe data. To add a dish, add one line to the array R:
+// Name | Arabic name | emoji | search keywords | vitamin K (low/med/high) | sodium mg per serving | category | ingredients | method | heart-friendly changes
+// Lists inside a field are separated by "~". Do not use "|" or "~" inside the text.
+var R=[
+"Baked Kibbeh|كبة مشوية بالفرن|🥙|kibbeh kebbe kubba كبة كبه|low|180|Mains|300 g lean beef (or chicken breast), finely ground~1 cup fine bulgur, soaked~1 onion, grated~1 tbsp olive oil~Cumin, black pepper and cinnamon, no salt~For the filling: chopped onion and walnuts|Knead the meat with the bulgur, onion and spices until it holds together.~Spread half the mixture in a tray, add the filling and cover with the rest.~Cut into pieces, brush with a little olive oil and bake at 200°C for 30 minutes.|Baked instead of fried, which removes the saturated fat from deep-frying~Lean meat instead of ghee or animal fat~No salt; aromatic spices carry the flavor",
+"Mujaddara (Lentils and Bulgur)|مجدرة|🍲|mujaddara majadra mjadara lentils مجدره مجدرة|low|120|Legumes|1 cup brown or green lentils~½ cup coarse bulgur or brown rice~2 onions~1 tbsp olive oil~Cumin and black pepper|Boil the lentils for 15 minutes, add the bulgur and cook until tender.~Slice the onions and caramelize them in a little oil over low heat until golden.~Serve with a cucumber salad and low-fat yogurt.|Caramelized onions in one spoon of oil instead of deep-fried onions~No salt; cumin and pepper for flavor~High in fiber, which supports healthy cholesterol",
+"Fattoush|فتوش|🥗|fattoush fatoush salad bread فتوش|med|90|Salads & Mezze|Lettuce, cucumber, tomato and radish~½ loaf whole-wheat pita~Sumac and lemon juice~1 tbsp olive oil~A little fresh mint|Chop the vegetables into a bowl.~Toast the pita in the oven until crisp.~Whisk the lemon, sumac and oil, and toss with the vegetables just before serving.|Oven-toasted bread instead of fried~No salt; sumac gives the tang~Keep lettuce and mint amounts steady from day to day (vitamin K)",
+"Tabbouleh|تبولة|🌿|tabbouleh tabouli tabbouli parsley تبولة تبوله|high|60|Salads & Mezze|1 small bunch of parsley~Tomatoes and spring onions~2 tbsp fine bulgur~Lemon juice and 1 tbsp olive oil~A little mint|Soak the bulgur in lemon juice and tomato juice.~Chop the parsley and vegetables and mix with the bulgur and oil.~Serve fresh.|No salt~Parsley reduced, because it is very rich in vitamin K~Do not raise the portion suddenly; agree a steady amount with your doctor",
+"Green Beans in Olive Oil (Fasolia)|فاصولياء بالزيت|🫘|fasolia fasoulia fasoulya green beans loubieh فاصوليا فاصولياء لوبيا|med|110|Vegetables & Stuffed|500 g green beans~1 onion and 2 garlic cloves~3 tomatoes~1 tbsp olive oil~Black pepper and sweet paprika|Brown the onion in a little oil, then add the garlic.~Add the beans, tomatoes and 1 cup of water.~Simmer gently for 30 minutes and serve with brown rice.|Plant-based, with no saturated animal fat~No salt; fresh tomatoes add depth~Garlic in small amounts only",
+"Shish Barak in Yogurt Sauce|شيش برك بلبن|🥟|shish barak shishbarak dumplings yogurt شيش برك شيشبرك|med|200|Mains|Whole-wheat dough~200 g lean meat with onion~1½ cups low-fat yogurt~A little cornstarch~Dried coriander|Prepare the filling and shape the dumplings.~Bake them in the oven. Do not fry.~Heat the yogurt with the cornstarch and add the dumplings just before serving.|Baked dumplings instead of fried~Low-fat yogurt instead of full-fat~No salt; coriander in a small amount",
+"Mulukhiyah with Chicken|ملوخية بالدجاج|🍗|mulukhiyah molokhia mloukhieh jute mallow ملوخية ملوخيه|high|130|Mains|200 g chopped mulukhiyah~Skinless chicken breast~1 onion and 2 garlic cloves~Dried coriander and lemon~1 tbsp olive oil|Boil the chicken without salt.~Fry the garlic and coriander in the oil and stir into the mulukhiyah.~Add the broth and serve with rice.|Skinless chicken~No salt~Mulukhiyah is very high in vitamin K, so your doctor should set the portion",
+"Freekeh with Chicken|فريكة بالدجاج|🍛|freekeh farik frika chicken فريكة فريكه|low|140|Mains|1 cup freekeh~Skinless chicken breast~1 onion, cinnamon and cardamom~A few roasted almonds~1 tbsp olive oil|Boil the chicken without salt and keep the broth.~Brown the onion in a little oil and add the freekeh.~Pour in the broth, cook for 40 minutes and garnish with almonds.|Rich flavor with no ghee~Homemade broth without salt~High in fiber",
+"Warak Enab (Stuffed Grape Leaves)|يبرق (ورق عنب بالزيت)|🍃|warak enab yabrak yalanji grape leaves dolma vine يبرق يالنجي ورق عنب|med|150|Vegetables & Stuffed|Fresh grape leaves~1 cup rice~Tomatoes and onion~2 tbsp olive oil~Lemon and mint|Mix the rice with the vegetables, oil and lemon.~Roll the filling in the leaves.~Cook in water and lemon for one hour.|Jarred grape leaves are salty, so rinse them very well~A little olive oil instead of animal fat",
+"Kousa Mahshi (Stuffed Zucchini)|كوسا محشي بالبندورة|🥒|kousa mahshi koosa zucchini courgette stuffed كوسا محشي|low|170|Vegetables & Stuffed|6 hollowed zucchini~150 g lean meat~½ cup rice~Fresh tomatoes|Mix the meat and rice with the spices.~Fill the zucchini.~Cook in tomato sauce for 40 minutes.|Fresh tomatoes instead of salty tomato paste~No salt",
+"Mutabbal (Smoky Eggplant Dip)|متبل باذنجان|🍆|mutabbal moutabal baba ganoush eggplant aubergine dip متبل بابا غنوج|low|40|Salads & Mezze|3 eggplants~1 tbsp tahini~Lemon juice~A little garlic|Roast the eggplants in the oven.~Peel and mash them.~Mix with the tahini and lemon.|Oven-roasted, not fried~Small amount of tahini~No salt",
+"Hummus|حمص بطحينة|🧆|hummus homos chickpeas tahini dip حمص حمّص|low|60|Salads & Mezze|1 cup dried chickpeas, boiled~2 tbsp tahini~Lemon juice~Cumin|Boil the chickpeas until very soft.~Blend with the tahini and lemon.~Finish with a few drops of olive oil.|Home-boiled chickpeas instead of salty canned ones~No salt",
+"Foul Mudammas (Fava Beans)|فول مدمس|🫘|foul ful mudammas fava broad beans فول مدمس|low|90|Legumes|1 cup dried fava beans, soaked~Lemon juice and cumin~Tomato~1 tbsp olive oil|Boil the beans until tender.~Mash them partly with the lemon and cumin.~Serve with tomato.|Home-boiled instead of salty canned beans~No salt",
+"Hummus Fatteh|فتة حمص|🥣|fatteh fetteh hummus chickpeas yogurt فتة|low|140|Mains|1 cup boiled chickpeas~½ whole-wheat pita, toasted~1 cup low-fat yogurt~A few roasted almonds|Layer the toasted bread, then the chickpeas.~Pour over the yogurt with a squeeze of lemon.~Garnish with almonds.|Toasted instead of fried bread~Low-fat yogurt instead of ghee",
+"Shakriyeh with Lean Meat|شاكرية بلحم قليل الدهن|🍖|shakriyeh shakriya yogurt meat lamb شاكرية|low|180|Mains|250 g lean meat~Low-fat yogurt~1 tbsp cornstarch~1 onion|Boil the meat with the onion, without salt.~Stir the yogurt with the cornstarch over low heat.~Add the meat.|Visible fat trimmed from the meat~Low-fat yogurt",
+"Baked Eggplant Maqluba|مقلوبة باذنجان بالفرن|🍆|maqluba maqlouba makloubeh upside down rice eggplant مقلوبة مقلوبه|low|160|Mains|Eggplant and tomato~Skinless chicken breast~1 cup brown rice~Cinnamon and cardamom|Roast the eggplant.~Layer it with the rice and broth.~Cook, then flip onto a platter.|Roasted, not fried, eggplant~Skinless chicken~Brown rice",
+"Kofta Tray Bake|كفتة بالصينية|🍢|kofta kafta kefta meat tray bake كفتة|low|170|Mains|300 g lean beef~Onion and a little parsley~Tomato and potato slices|Mix the meat with the onion and spices.~Arrange it over the vegetables.~Bake at 200°C for 35 minutes.|Baked instead of fried~Lean meat~No salt",
+"Grilled Shish Tawook|شيش طاووق مشوي|🍗|shish tawook taouk tawouk chicken skewers شيش طاووق طاووق|low|110|Mains|400 g skinless chicken breast~Lemon and paprika~1 tbsp olive oil~Low-fat yogurt|Marinate the chicken for 2 hours.~Thread it onto skewers.~Bake or grill for 25 minutes.|Salt-free marinade~Skinless chicken",
+"Baked Fish with Lemon|سمك مشوي بالفرن|🐟|fish samak salmon sea bass baked سمك سمكة|low|90|Mains|Fish fillets (salmon or sea bass)~Lemon~1 tbsp olive oil~Cumin and pepper|Place the fish in a tray.~Pour over the oil and lemon.~Bake at 200°C for 20 minutes.|Fish is rich in omega-3, which supports the heart (as your doctor advises)~No salt",
+"Lentil Soup (Shorbat Adas)|شوربة عدس|🍵|lentil soup shorbat adas shorbet adas شوربة عدس|low|100|Soups|1 cup red or yellow lentils~1 carrot and 1 onion~Cumin~Lemon juice|Boil the lentils with the vegetables.~Blend until smooth.~Add the cumin and lemon.|No salty stock cubes~No salt",
+"Bamia (Okra in Tomato Sauce)|بامية بالبندورة|🌱|bamia bamya okra ladyfinger بامية بامياء|med|120|Vegetables & Stuffed|400 g okra~1 onion~Tomatoes~1 tbsp olive oil~Coriander and lemon|Brown the onion in a little oil.~Add the okra and tomatoes.~Cook for 25 minutes.|Stewed, not fried~No salt",
+"Sabanekh (Spinach with Olive Oil)|سبانخ بالزيت|🥬|spinach sabanekh sabanikh سبانخ|high|110|Vegetables & Stuffed|300 g spinach~1 onion~1 tbsp olive oil~Lemon juice|Brown the onion in a little oil.~Add the spinach.~Cook for 5 minutes with the lemon.|Spinach is one of the richest foods in vitamin K; eat a steady portion with your doctor's approval~No salt",
+"Stuffed Cabbage Rolls (Malfouf)|ملفوف محشي|🥬|malfouf mahshi cabbage rolls kirnib ملفوف كرنب|med|170|Vegetables & Stuffed|Boiled cabbage leaves~150 g lean meat~½ cup rice~Lemon juice and dried mint|Mix the meat and rice with the spices.~Roll the filling in the leaves.~Cook in lemon water with tomato.|Lean meat~No salt~Keep the cabbage amount steady (vitamin K)",
+"Arabic Salad|سلطة عربية|🥗|arabic salad salata arabiyeh cucumber tomato سلطة عربية عربيه|low|40|Salads & Mezze|Cucumber, tomato and onion~Lemon juice~1 tbsp olive oil~Sumac|Chop the vegetables small.~Mix the lemon, oil and sumac.~Dress just before serving.|Sumac and lemon instead of salt~Only a little oil",
+"Bulgur with Tomato|برغل بالبندورة|🍅|bulgur burghul tomato pilaf برغل|low|90|Mains|1 cup coarse bulgur~Onion and tomato~1 tbsp olive oil~Sweet pepper|Brown the onion in a little oil.~Add the tomato, bulgur and water.~Cook for 15 minutes.|No salt~High in fiber",
+"Oatmeal with Fruit and Walnuts|شوفان بالفواكه والجوز|🥣|oats oatmeal porridge breakfast شوفان فطور|low|10|Breakfast|½ cup oats~1 cup skim milk~1 apple or banana~1 tbsp walnuts~Cinnamon|Cook the oats in the milk.~Add the cinnamon.~Top with the fruit and walnuts.|No added sugar~Fiber that helps lower cholesterol",
+"Baked Za'atar Manakish|منقوشة زعتر بالفرن|🫓|manakish manaqish zaatar zatar thyme flatbread breakfast منقوشة زعتر|low|120|Breakfast|1 whole-wheat flatbread~Homemade za'atar (thyme, sesame and sumac, no salt)~1 tbsp olive oil|Mix the za'atar with the oil.~Spread it on the bread.~Bake for 5 minutes.|Ready-made za'atar is salty, so make your own without salt~Whole-wheat bread",
+"Fruit Salad with Walnuts|سلطة فواكه بالجوز|🍎|fruit salad dessert sweet فواكه حلويات حلو|low|5|Desserts|Apple, orange and kiwi~1 tbsp walnuts~Lemon juice~Mint|Chop the fruit.~Add the lemon and walnuts.~Serve cold.|No sugar~Avoid grapefruit, because it interacts with some medicines~Kiwi has a moderate amount of vitamin K"
 ];
-D.forEach(function(d,i){d.g=["رئيسية","بقوليات","سلطات ومقبلات","سلطات ومقبلات","خضار ومحاشي","رئيسية","رئيسية","رئيسية"][i]});
-var N=[
-"يبرق (ورق عنب بالزيت)|🍃|يبرق يالنجي ورق عنب warak enab|med|150|خضار ومحاشي|ورق عنب طازج؛كوب أرز؛بندورة وبصل؛ملعقتا زيت زيتون؛ليمون ونعناع|اخلط الأرز بالخضار والزيت والليمون؛لف الحشوة في الورق؛اطبخها بماء وليمون ساعة|ورق العنب المعلّب مالح فاغسله جيداً؛زيت زيتون قليل بدل الدهن",
-"كوسا محشي بالبندورة|🥒|كوسا محشي kousa mahshi|low|170|خضار ومحاشي|6 كوسات مجوفة؛150 غ لحم قليل الدهن؛نصف كوب أرز؛بندورة طازجة|اخلط اللحم والأرز بالبهارات؛احشُ الكوسا؛اطبخها في صلصة البندورة 40 دقيقة|بندورة طازجة بدل المعجون المالح؛بدون ملح",
-"متبل باذنجان|🍆|متبل بابا غنوج baba ganoush|low|40|سلطات ومقبلات|3 باذنجانات؛ملعقة طحينة؛ليمون؛ثوم قليل|اشوِ الباذنجان بالفرن؛قشّره واهرسه؛اخلطه بالطحينة والليمون|شواء بالفرن؛طحينة قليلة؛بدون ملح",
-"حمص بطحينة|🧆|حمص حمّص hummus|low|60|سلطات ومقبلات|كوب حمص ناشف مسلوق؛ملعقتا طحينة؛ليمون؛كمون|اسلق الحمص حتى يتهرّأ؛اطحنه مع الطحينة والليمون؛زيّنه بقطرات زيت زيتون|حمص مسلوق منزلياً بدل المعلّب المالح؛بدون ملح",
-"فول مدمس|🫘|فول مدمس foul ful|low|90|بقوليات|كوب فول ناشف منقوع؛ليمون وكمون؛بندورة؛ملعقة زيت زيتون|اسلق الفول حتى ينضج؛اهرسه جزئياً مع الليمون والكمون؛قدّمه مع البندورة|فول مسلوق منزلياً بدل المعلّب المالح؛بدون ملح",
-"فتة حمص|🥣|فتة حمص fatteh|low|140|رئيسية|كوب حمص مسلوق؛نصف رغيف أسمر محمص؛كوب لبن قليل الدسم؛لوز مشوي قليل|ضع الخبز المحمص ثم الحمص؛اسكب اللبن بالليمون؛زيّنها باللوز|خبز محمص بدل المقلي؛لبن قليل الدسم بدل السمنة",
-"شاكرية بلحم قليل الدهن|🍖|شاكرية shakriyeh|low|180|رئيسية|250 غ لحم قليل الدهن؛لبن قليل الدسم؛ملعقة نشا؛بصل|اسلق اللحم مع البصل بدون ملح؛حرّك اللبن مع النشا على نار هادئة؛أضف اللحم|إزالة الدهن الظاهر عن اللحم؛لبن قليل الدسم",
-"مقلوبة باذنجان بالفرن|🍆|مقلوبه مقلوبة maqluba|low|160|رئيسية|باذنجان وبندورة؛صدر دجاج بدون جلد؛كوب أرز بني؛قرفة وهيل|اشوِ الباذنجان؛رصّ الطبقات مع الأرز والمرق؛اطبخها ثم اقلبها|باذنجان مشوي لا مقلي؛دجاج بدون جلد؛أرز بني",
-"كفتة بالصينية|🍢|كفتة kofta kafta|low|170|رئيسية|300 غ لحم بقر خالٍ من الدهن؛بصل وبقدونس قليل؛بندورة وبطاطا شرائح|اخلط اللحم بالبصل والبهارات؛رصّه مع الخضار؛اخبزها 200° لمدة 35 دقيقة|خبز بدل القلي؛لحم خالٍ من الدهن؛بدون ملح",
-"شيش طاووق مشوي|🍗|شيش طاووق طاووق tawook|low|110|رئيسية|400 غ صدر دجاج بدون جلد؛ليمون وبابريكا؛ملعقة زيت زيتون؛لبن قليل الدسم|انقع الدجاج ساعتين؛ضعه على أسياخ؛اشوِه في الفرن 25 دقيقة|تتبيلة بدون ملح؛دجاج بدون جلد",
-"سمك مشوي بالفرن|🐟|سمك سمكة fish|low|90|رئيسية|فيليه سمك (سلمون أو سيباس)؛ليمون؛ملعقة زيت زيتون؛كمون وفلفل|ضع السمك في صينية؛اسكب الزيت والليمون؛اخبزه 200° لمدة 20 دقيقة|السمك غني بأوميغا 3 المفيد للقلب (حسب توجيه الطبيب)؛بدون ملح",
-"شوربة عدس|🍵|شوربة عدس adas lentil soup|low|100|شوربات|كوب عدس أصفر؛جزرة وبصلة؛كمون؛ليمون|اسلق العدس مع الخضار؛اهرسه؛أضف الكمون والليمون|بدون مكعبات مرق مالحة؛بدون ملح",
-"بامية بالبندورة|🌱|بامية بامياء okra bamia|med|120|خضار ومحاشي|400 غ بامية؛بصل؛بندورة؛ملعقة زيت زيتون؛كزبرة وليمون|حمّر البصل بقليل الزيت؛أضف البامية والبندورة؛اطبخها 25 دقيقة|تُطبخ ولا تُقلى؛بدون ملح",
-"سبانخ بالزيت|🥬|سبانخ spinach|high|110|خضار ومحاشي|300 غ سبانخ؛بصل؛ملعقة زيت زيتون؛ليمون|حمّر البصل بقليل الزيت؛أضف السبانخ؛اطبخها 5 دقائق مع الليمون|السبانخ من أغنى الأطعمة بفيتامين K، تُؤكل بكمية ثابتة وبإذن الطبيب؛بدون ملح",
-"ملفوف محشي|🥬|ملفوف كرنب malfouf cabbage|med|170|خضار ومحاشي|ورق ملفوف مسلوق؛150 غ لحم قليل الدهن؛نصف كوب أرز؛ليمون ونعناع جاف|اخلط اللحم والأرز بالبهارات؛لف الورق؛اطبخه بماء الليمون والبندورة|لحم خالٍ من الدهن؛بدون ملح؛ثبّت كمية الملفوف (فيتامين K)",
-"سلطة عربية|🥗|عربيه عربية salad خيار|low|40|سلطات ومقبلات|خيار وبندورة وبصل؛ليمون؛ملعقة زيت زيتون؛سماق|قطّع الخضار صغيراً؛اخلط الليمون والزيت والسماق؛اسكبه قبل التقديم|سماق وليمون بدل الملح؛زيت قليل",
-"برغل بالبندورة|🍅|برغل بندورة bulgur|low|90|رئيسية|كوب برغل خشن؛بصل وبندورة؛ملعقة زيت زيتون؛فلفل حلو|حمّر البصل بقليل الزيت؛أضف البندورة والبرغل والماء؛اطبخه 15 دقيقة|بدون ملح؛ألياف عالية",
-"شوفان بالفواكه والجوز|🥣|شوفان oats فطور|low|10|فطور|نصف كوب شوفان؛كوب حليب خالي الدسم؛تفاحة أو موزة؛ملعقة جوز؛قرفة|اسلق الشوفان بالحليب؛أضف القرفة؛زيّنه بالفاكهة والجوز|بدون سكر مضاف؛ألياف تخفض الكوليسترول",
-"منقوشة زعتر بالفرن|🫓|منقوشة manakish زعتر|low|120|فطور|رغيف أسمر؛زعتر منزلي (زعتر وسمسم وسماق بدون ملح)؛ملعقة زيت زيتون|اخلط الزعتر بالزيت؛ادهن الرغيف؛اخبزه 5 دقائق|الزعتر الجاهز مالح فاصنعه بدون ملح؛خبز أسمر",
-"سلطة فواكه بالجوز|🍎|فواكه fruit حلويات حلو|low|5|حلويات|تفاحة وبرتقال وكيوي؛ملعقة جوز؛ليمون؛نعناع|قطّع الفواكه؛أضف الليمون والجوز؛قدّمها باردة|بدون سكر؛تجنّب الغريب فروت لأنه يتداخل مع أدوية؛الكيوي متوسط فيتامين K"
-];
-N.forEach(function(r){var a=r.split("|"),s=function(x){return x.split("؛")};D.push({n:a[0],e:a[1],k:a[2],v:a[3],s:+a[4],g:a[5],i:s(a[6]),t:s(a[7]),c:s(a[8])})});
-var CT=["الكل","رئيسية","خضار ومحاشي","سلطات ومقبلات","شوربات","بقوليات","فطور","حلويات"];
-var VL={low:"آمن نسبياً",med:"ثبّت كمية الخضار الورقية",high:"فيتامين K مرتفع — استشر طبيبك"};
+var D=R.map(function(r,idx){
+  var a=r.split("|"),l=function(x){return x.split("~")};
+  return{id:"r"+(idx+1),n:a[0],ar:a[1],e:a[2],k:a[3],v:a[4],s:+a[5],g:a[6],i:l(a[7]),t:l(a[8]),c:l(a[9])};
+});
+var CATS=["All","Mains","Vegetables & Stuffed","Salads & Mezze","Soups","Legumes","Breakfast","Desserts"];
+var KL={low:"Lower vitamin K",med:"Moderate vitamin K",high:"High vitamin K"};
+var KT={
+  low:"Few leafy greens, so this dish is usually the easiest to fit around blood thinners.",
+  med:"Contains some greens or cabbage-family vegetables. Keep the portion steady from week to week.",
+  high:"Very rich in vitamin K. Eat only a steady portion that your doctor has approved, especially on warfarin."
+};
+var KNOTE={
+  low:"This dish is relatively low in vitamin K. Even so, tell your doctor about any big change in your diet.",
+  med:"This dish contains some vitamin K from greens or cabbage. The key is consistency: eat a similar amount each time instead of a lot one week and none the next.",
+  high:"This dish is very high in vitamin K. If you take warfarin, ask your doctor what portion and how often is right for you, and keep it the same from week to week."
+};

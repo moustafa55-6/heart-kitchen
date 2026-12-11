@@ -1,51 +1,208 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مطبخ القلب — لإبراهيم الشيخ علي</title>
+<title>Heart Kitchen — Heart-Friendly Syrian Recipes</title>
+<meta name="description" content="Heart-friendly versions of traditional Syrian dishes: low sodium, low saturated fat and blood-thinner aware, with trackers and a plain-English health guide.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<div class="hd"><div><h1>❤️ مطبخ القلب</h1><p class="mu">لإبراهيم الشيخ علي</p></div><div class="row"><button class="g" id="fm" aria-label="تصغير الخط">أ−</button><button class="g" id="fp" aria-label="تكبير الخط">أ+</button></div></div>
-<p class="mu">مساعد غذائي لأكلات سورية بنسخة صحية لمرضى الشبكة القلبية</p>
-<div class="warn">⚠️ هذه الوصفات إرشادية وليست بديلاً عن الطبيب أو اختصاصي التغذية. اسأل طبيبك عن مميّع الدم الذي تتناوله (وارفارين، أسبرين، كلوبيدوغريل…) وعن حدّ الصوديوم المناسب لك قبل الاعتماد على أي وصفة.</div>
 
-<h2>اسأل عن أكلة</h2>
-<div class="row"><input id="q" placeholder="اكتب اسم أكلة، مثلاً: كبة، مجدرة، تبولة…" aria-label="اسم الأكلة"><button id="go">عدّل الوصفة</button></div>
-<p class="mu" id="cnt" style="margin-top:12px"></p><label style="margin-top:10px"><input type="checkbox" id="safe"> إخفاء الأكلات عالية فيتامين K (لمرضى مميّع الدم)</label><div class="chips" id="cats"></div><div class="chips" id="chips"></div>
-<div id="out"></div>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top"><span aria-hidden="true">❤️</span> Heart Kitchen</a>
+    <div class="links">
+      <a href="#recipes">Recipes</a>
+      <a href="#planner">Day Planner</a>
+      <a href="#trackers">Trackers</a>
+      <a href="#shopping">Shopping</a>
+      <a href="#guide">Health Guide</a>
+    </div>
+    <div class="tools">
+      <button class="icon" id="fm" type="button" aria-label="Smaller text" title="Smaller text">A−</button>
+      <button class="icon" id="fp" type="button" aria-label="Larger text" title="Larger text">A+</button>
+      <button class="icon" id="th" type="button" aria-label="Switch light or dark theme" title="Switch theme">🌓</button>
+    </div>
+  </nav>
+</header>
 
-<h2>⭐ وصفاتي المفضلة</h2>
-<div id="fav"></div>
+<main id="top">
 
-<h2>🧂 عدّاد الصوديوم اليوم</h2>
-<div class="card">
-<div id="soTxt"></div><div class="bar"><i id="soBar"></i></div>
-<p class="mu">الحدّ المقترح عادةً 1500–2000 ملغ يومياً، والطبيب يحدد رقمك.</p>
-<div class="row" style="margin-top:8px"><input id="lim" type="number" value="1500" aria-label="الحد اليومي"><button class="g" id="rs">تصفير اليوم</button></div>
+<section class="hero">
+  <svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H70l10-20 14 42 12-32 8 10H230l10-20 14 42 12-32 8 10H390l10-20 14 42 12-32 8 10H600"/></svg>
+  <p class="eyebrow">Heart-friendly Syrian cooking</p>
+  <h1>Heart Kitchen</h1>
+  <p class="lead">Traditional Syrian dishes, rebuilt to be low in sodium, free of heavy saturated fat and considerate of blood thinners, for life after a coronary stent.</p>
+  <p class="for">Made with love for <b>Ibrahim Alshikh Ali</b></p>
+  <form class="search" id="sf" role="search">
+    <label class="sr" for="q">Search recipes</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Try “kibbeh”, “hummus” or “كبة”…">
+    <button type="submit">Find recipe</button>
+  </form>
+  <ul class="stats" id="stats"></ul>
+</section>
+
+<div class="notice" role="note">
+  <b>⚠️ Important:</b> These recipes are for general guidance and do not replace your cardiologist or dietitian. Ask your doctor which blood thinner you take (for example warfarin, aspirin or clopidogrel) and what daily sodium limit suits you before relying on any recipe.
 </div>
 
-<h2>📅 اقترح لي يوم كامل</h2>
-<button id="dy">اقترح قائمة اليوم</button><div id="dayo"></div>
-<h2>💊 أدويتي اليوم</h2>
-<div class="row"><input id="mn" placeholder="اسم الدواء" aria-label="اسم الدواء"><input id="mt" type="time" aria-label="الموعد" style="flex:none"><button id="ma">إضافة</button></div><div id="ml"></div>
-<h2>🩺 سجل الضغط</h2>
-<div class="row"><input id="sy" type="number" placeholder="الانقباضي (الأعلى)" aria-label="الانقباضي"><input id="di" type="number" placeholder="الانبساطي (الأدنى)" aria-label="الانبساطي"><button id="ba">حفظ</button></div><p class="mu">للمتابعة فقط وليس تشخيصاً، والطبيب هو المرجع.</p><div id="bl"></div>
-<h2>🛒 قائمة التسوق من المفضلة</h2>
-<div class="card"><div id="sl"></div><button class="g" id="cp">نسخ القائمة</button></div>
-<h2>💡 نصائح عامة</h2>
-<div class="card"><ul>
-<li>ثبّت كمية الخضار الورقية (بقدونس، سبانخ، ملوخية، نعناع) من يوم لآخر، فالمشكلة في التغيّر المفاجئ وليس في الأكل نفسه.</li>
-<li>تجنّب الغريب فروت وعصير التوت البري، وراجع الطبيب قبل أي أعشاب أو مكمّلات (ثوم، زنجبيل، جنكو، كركم).</li>
-<li>استبدل الملح بالليمون والسماق والخل والأعشاب وبهارات بلا ملح.</li>
-<li>اختر زيت الزيتون بكمية قليلة، وتجنّب السمنة والقلي العميق واللحوم المصنّعة والمخللات المالحة.</li>
-<li>اشرب الماء بانتظام وامشِ بعد الأكل حسب توجيه طبيبك.</li>
-<li>اتصل بالطوارئ فوراً عند ألم الصدر أو ضيق النفس أو أي نزيف غير معتاد.</li>
-</ul></div>
-<p class="mu" style="text-align:center;margin-top:28px">❤️ مطبخ القلب — لإبراهيم الشيخ علي</p>
+<section id="recipes" aria-labelledby="h-rec">
+  <h2 id="h-rec">Recipes</h2>
+  <p class="sub">Pick a category, search by name (English or Arabic) or tap any dish for the full heart-friendly recipe.</p>
+  <div class="chips" id="cats" role="group" aria-label="Recipe categories"></div>
+  <label class="check"><input type="checkbox" id="safe"> <span>Hide high vitamin K dishes <em class="hint" title="Vitamin K can work against the blood thinner warfarin. See the Health Guide below.">ⓘ</em></span></label>
+  <p class="count" id="cnt" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+
+  <details class="legend">
+    <summary>How to read the badges</summary>
+    <ul>
+      <li><span class="badge low">Lower vitamin K</span> Few leafy greens. Generally the easiest dishes to fit around blood thinners.</li>
+      <li><span class="badge med">Moderate vitamin K</span> Contains some greens or cabbage family vegetables. Keep portions steady from week to week.</li>
+      <li><span class="badge high">High vitamin K</span> Rich in parsley, spinach or mulukhiyah. Eat only in a steady portion your doctor approves.</li>
+      <li><span class="badge low">≈ mg sodium</span> Approximate sodium per serving. Green means 140 mg or less, the level food labels call “low sodium”. Amber is moderate.</li>
+    </ul>
+  </details>
+
+  <h3 class="sec">⭐ My favorites</h3>
+  <div class="grid" id="fav"></div>
+</section>
+
+<section id="planner" aria-labelledby="h-plan">
+  <h2 id="h-plan">📅 Plan my day</h2>
+  <p class="sub">Builds a balanced day (breakfast, lunch, dinner, dessert) from recipes that are not high in vitamin K, and totals the sodium for you.</p>
+  <div class="row">
+    <button type="button" id="plan">🎲 Suggest a day</button>
+    <button type="button" id="planlog" class="ghost">Add this day to my sodium counter</button>
+  </div>
+  <div class="grid slots" id="planout"></div>
+  <p class="count" id="plantot" aria-live="polite"></p>
+</section>
+
+<section id="trackers" aria-labelledby="h-trk">
+  <h2 id="h-trk">Daily trackers</h2>
+  <p class="sub">Everything is saved privately in this browser only. Nothing is sent anywhere.</p>
+  <div class="cols">
+
+    <div class="card" id="sodium">
+      <h3>🧂 Sodium today <em class="hint" title="Sodium is the part of salt that raises blood pressure. Many heart patients are advised roughly 1,500–2,000 mg per day, but your doctor sets your number.">ⓘ</em></h3>
+      <p class="big" id="soTxt"></p>
+      <div class="bar" role="progressbar" aria-label="Sodium used today" id="soBarWrap" aria-valuemin="0" aria-valuemax="100"><i id="soBar"></i></div>
+      <p class="mu" id="soMsg" aria-live="polite"></p>
+      <div class="row">
+        <label class="inl">Daily limit (mg) <input id="lim" type="number" min="500" max="5000" step="50" inputmode="numeric"></label>
+        <button type="button" class="ghost" id="rs">Reset today</button>
+      </div>
+    </div>
+
+    <div class="card" id="meds">
+      <h3>💊 Today’s medicines <em class="hint" title="A simple tick-list to help you remember. It does not sound alarms, so keep using your phone alarm too.">ⓘ</em></h3>
+      <form class="row" id="mf">
+        <label class="sr" for="mn">Medicine name</label>
+        <input id="mn" placeholder="Medicine name" required>
+        <label class="sr" for="mt">Time</label>
+        <input id="mt" type="time">
+        <button type="submit">Add</button>
+      </form>
+      <div id="ml"></div>
+      <p class="mu">Ticks reset automatically every morning.</p>
+    </div>
+
+    <div class="card" id="bp">
+      <h3>🩺 Blood pressure log <em class="hint" title="Top number = systolic (heart contracting). Bottom number = diastolic (heart resting).">ⓘ</em></h3>
+      <form class="row" id="bf">
+        <label class="sr" for="sy">Systolic</label>
+        <input id="sy" type="number" inputmode="numeric" min="50" max="260" placeholder="Systolic (top)" required>
+        <label class="sr" for="di">Diastolic</label>
+        <input id="di" type="number" inputmode="numeric" min="30" max="160" placeholder="Diastolic (bottom)" required>
+        <button type="submit">Save</button>
+      </form>
+      <div id="bl"></div>
+      <p class="mu">For tracking only, not a diagnosis. Share the log with your doctor.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="shopping" aria-labelledby="h-shop">
+  <h2 id="h-shop">🛒 Shopping list</h2>
+  <p class="sub">Collects the ingredients of every recipe in your favorites. Save a few dishes and the list builds itself.</p>
+  <div class="card">
+    <div id="sl"></div>
+    <div class="row"><button type="button" class="ghost" id="cp">Copy list</button></div>
+  </div>
+</section>
+
+<section id="guide" aria-labelledby="h-guide">
+  <h2 id="h-guide">Heart Health Guide</h2>
+  <p class="sub">Plain-English explanations of why these recipes are built the way they are.</p>
+
+  <details class="ac" open>
+    <summary>🧂 Why sodium matters</summary>
+    <p>Sodium holds extra water in the blood vessels, which raises blood pressure and makes the heart work harder. After a stent, keeping blood pressure down protects the new artery and the heart muscle.</p>
+    <ul>
+      <li>Most of the salt we eat is hidden in bread, canned beans and vegetables, pickles, cheese, stock cubes and ready-made za’atar.</li>
+      <li>Boil dried chickpeas and beans at home instead of buying canned ones, or rinse canned ones very well.</li>
+      <li>Replace salt with lemon, sumac, vinegar, garlic in small amounts, fresh herbs and salt-free spices such as cumin, cinnamon and black pepper.</li>
+      <li>Your cardiologist decides your exact daily limit. Use the sodium counter above to stay inside it.</li>
+    </ul>
+  </details>
+
+  <details class="ac">
+    <summary>🧈 Saturated fat and cholesterol</summary>
+    <p>Saturated fat raises LDL (“bad”) cholesterol, which builds up inside arteries and can narrow them again.</p>
+    <ul>
+      <li>Skip ghee (samneh), the fatty parts of lamb and beef, full-fat dairy and deep-fried food.</li>
+      <li>Bake, grill, boil or stew instead of frying.</li>
+      <li>Use olive oil in small amounts, lean meat with the visible fat trimmed, skinless chicken and fish.</li>
+      <li>Oats, lentils, chickpeas, beans, bulgur and nuts add fiber, which helps lower cholesterol.</li>
+    </ul>
+  </details>
+
+  <details class="ac">
+    <summary>🩸 Vitamin K and blood thinners</summary>
+    <p>Warfarin (Coumadin) works by blocking the effect of vitamin K, and leafy greens are rich in it. The goal is <b>not</b> to avoid greens. The goal is to eat a <b>steady</b> amount from week to week so your INR blood test stays stable.</p>
+    <ul>
+      <li>High in vitamin K: spinach, mulukhiyah, parsley (tabbouleh), kale and large amounts of salad leaves.</li>
+      <li>Newer blood thinners (such as apixaban or rivaroxaban) and antiplatelets (aspirin, clopidogrel) are generally not affected by vitamin K, but always confirm with your doctor which one you take.</li>
+      <li>Avoid grapefruit and cranberry juice unless your doctor approves.</li>
+      <li>Ask before using herbs or supplements such as garlic pills, ginger, ginkgo or turmeric extracts.</li>
+      <li>Tell your doctor before making any big change to your diet.</li>
+    </ul>
+  </details>
+
+  <details class="ac">
+    <summary>🐟 Omega-3, fiber and everyday habits</summary>
+    <ul>
+      <li>Fish such as salmon and sea bass contain omega-3 fats that support heart health. Ask your doctor how often is right for you.</li>
+      <li>Choose whole-wheat bread, brown rice and coarse bulgur over white versions.</li>
+      <li>Drink water regularly and walk after meals if your doctor has cleared you to do so.</li>
+      <li>Take every prescribed medicine on time, even when you feel completely well.</li>
+    </ul>
+  </details>
+
+  <details class="ac emergency">
+    <summary>🚨 When to get urgent help</summary>
+    <p>Call your local emergency number (for example 999 or 112) straight away for:</p>
+    <ul>
+      <li>Chest pain, pressure or tightness, especially if it spreads to the arm, jaw or back.</li>
+      <li>Sudden shortness of breath, fainting or a very fast or irregular heartbeat.</li>
+      <li>Sudden weakness, a drooping face or difficulty speaking.</li>
+      <li>Unusual or heavy bleeding, black stools, or a hard knock to the head while on blood thinners.</li>
+    </ul>
+  </details>
+</section>
+
 </main>
+
+<footer class="foot">
+  <p>❤️ Heart Kitchen — made for Ibrahim Alshikh Ali</p>
+  <p class="mu">General guidance only, not medical advice. Sodium figures are approximate estimates per serving.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div id="dbody"></div></dialog>
+
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

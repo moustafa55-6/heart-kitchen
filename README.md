@@ -1,30 +1,36 @@
-# ❤️ مطبخ القلب | Heart Kitchen
+# ❤️ Heart Kitchen
 
-مساعد غذائي بالعربية (RTL) لأكلات سورية بنسخة صحية لمرضى القلب بعد تركيب الشبكة (الدعامة).
-An Arabic RTL dietary assistant offering heart-friendly versions of traditional Syrian dishes.
+A heart-friendly recipe companion for traditional Syrian dishes, built for people recovering from a coronary stent. Made with love for **Ibrahim Alshikh Ali**.
 
-> ⚠️ المحتوى إرشادي وليس بديلاً عن الطبيب أو اختصاصي التغذية. / Informational only, not medical advice.
+> ⚠️ General guidance only. This app does not replace your cardiologist or dietitian.
 
-## المزايا | Features
-- 28 وصفة سورية معدّلة: قليلة الصوديوم، بدون دهون مشبعة، مع تنبيه فيتامين K لمميّعات الدم
-- أقسام وبحث ذكي بالاسم، وفلتر لإخفاء الأكلات عالية فيتامين K
-- مفضلة وقائمة تسوق تُجمَّع من الوصفات المفضلة
-- عدّاد الصوديوم اليومي، وسجل الضغط، ومتابعة الأدوية
-- اقتراح قائمة يوم كامل، وتكبير الخط، ووضع داكن تلقائي
+## Features
+- **28 heart-friendly Syrian recipes**: low sodium, no heavy saturated fat, baked or boiled instead of fried
+- **Vitamin K and blood-thinner badges** on every dish, with plain-English explanations
+- **Live search** in English or Arabic, category filters, and a switch to hide high vitamin K dishes
+- **Day planner** that builds breakfast, lunch, dinner and dessert and totals the sodium
+- **Trackers**: daily sodium counter, medicine tick-list, blood pressure log
+- **Favorites and shopping list** that collects ingredients from saved recipes
+- **Heart Health Guide**: why sodium, saturated fat and vitamin K matter, and when to call for help
+- Light and dark themes, adjustable text size, printable recipes, works on phones
 
-## هيكل المشروع | Structure
-| الملف | الوظيفة |
+## Project structure
+| File | Purpose |
 |---|---|
-| `index.html` | هيكل الصفحة |
-| `style.css` | التصميم والوضع الداكن |
-| `data.js` | بيانات الأكلات (أضف أكلة بسطر جديد في المصفوفة `N`) |
-| `app.js` | المنطق: بحث، مفضلة، صوديوم، أدوية، ضغط |
+| `index.html` | Page structure and the Health Guide text |
+| `style.css` | Design, themes and print styles |
+| `data.js` | All recipes (one line per dish) |
+| `app.js` | Search, favorites, planner and trackers |
 
-## التشغيل | Run
-افتح `index.html` في المتصفح، فلا يحتاج سيرفر أو تثبيت.
+## Run locally
+Open `index.html` in any modern browser. No server or install needed.
 
-## النشر | Deploy (GitHub Pages)
-Settings → Pages → Branch: `main` / root → Save.
+## Deploy with GitHub Pages
+Settings → Pages → Branch `main` / root → Save.
 
-## الخصوصية | Privacy
-كل البيانات (المفضلة، الأدوية، الضغط) تُحفظ في متصفح المستخدم فقط ولا تُرسل لأي مكان.
+## Add a recipe
+Add one line to the array `R` in `data.js`:
+`Name|Arabic name|emoji|search keywords|low/med/high (vitamin K)|sodium mg|Category|ingredients~separated~by~tildes|method~steps|heart-friendly~changes`
+
+## Privacy
+Favorites, medicines and blood pressure readings are stored only in your own browser (localStorage). Nothing is sent anywhere.
