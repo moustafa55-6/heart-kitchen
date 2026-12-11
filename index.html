@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطبخ القلب — لإبراهيم الشيخ علي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="hd"><div><h1>❤️ مطبخ القلب</h1><p class="mu">لإبراهيم الشيخ علي</p></div><div class="row"><button class="g" id="fm" aria-label="تصغير الخط">أ−</button><button class="g" id="fp" aria-label="تكبير الخط">أ+</button></div></div>
+<p class="mu">مساعد غذائي لأكلات سورية بنسخة صحية لمرضى الشبكة القلبية</p>
+<div class="warn">⚠️ هذه الوصفات إرشادية وليست بديلاً عن الطبيب أو اختصاصي التغذية. اسأل طبيبك عن مميّع الدم الذي تتناوله (وارفارين، أسبرين، كلوبيدوغريل…) وعن حدّ الصوديوم المناسب لك قبل الاعتماد على أي وصفة.</div>
+
+<h2>اسأل عن أكلة</h2>
+<div class="row"><input id="q" placeholder="اكتب اسم أكلة، مثلاً: كبة، مجدرة، تبولة…" aria-label="اسم الأكلة"><button id="go">عدّل الوصفة</button></div>
+<p class="mu" id="cnt" style="margin-top:12px"></p><label style="margin-top:10px"><input type="checkbox" id="safe"> إخفاء الأكلات عالية فيتامين K (لمرضى مميّع الدم)</label><div class="chips" id="cats"></div><div class="chips" id="chips"></div>
+<div id="out"></div>
+
+<h2>⭐ وصفاتي المفضلة</h2>
+<div id="fav"></div>
+
+<h2>🧂 عدّاد الصوديوم اليوم</h2>
+<div class="card">
+<div id="soTxt"></div><div class="bar"><i id="soBar"></i></div>
+<p class="mu">الحدّ المقترح عادةً 1500–2000 ملغ يومياً، والطبيب يحدد رقمك.</p>
+<div class="row" style="margin-top:8px"><input id="lim" type="number" value="1500" aria-label="الحد اليومي"><button class="g" id="rs">تصفير اليوم</button></div>
+</div>
+
+<h2>📅 اقترح لي يوم كامل</h2>
+<button id="dy">اقترح قائمة اليوم</button><div id="dayo"></div>
+<h2>💊 أدويتي اليوم</h2>
+<div class="row"><input id="mn" placeholder="اسم الدواء" aria-label="اسم الدواء"><input id="mt" type="time" aria-label="الموعد" style="flex:none"><button id="ma">إضافة</button></div><div id="ml"></div>
+<h2>🩺 سجل الضغط</h2>
+<div class="row"><input id="sy" type="number" placeholder="الانقباضي (الأعلى)" aria-label="الانقباضي"><input id="di" type="number" placeholder="الانبساطي (الأدنى)" aria-label="الانبساطي"><button id="ba">حفظ</button></div><p class="mu">للمتابعة فقط وليس تشخيصاً، والطبيب هو المرجع.</p><div id="bl"></div>
+<h2>🛒 قائمة التسوق من المفضلة</h2>
+<div class="card"><div id="sl"></div><button class="g" id="cp">نسخ القائمة</button></div>
+<h2>💡 نصائح عامة</h2>
+<div class="card"><ul>
+<li>ثبّت كمية الخضار الورقية (بقدونس، سبانخ، ملوخية، نعناع) من يوم لآخر، فالمشكلة في التغيّر المفاجئ وليس في الأكل نفسه.</li>
+<li>تجنّب الغريب فروت وعصير التوت البري، وراجع الطبيب قبل أي أعشاب أو مكمّلات (ثوم، زنجبيل، جنكو، كركم).</li>
+<li>استبدل الملح بالليمون والسماق والخل والأعشاب وبهارات بلا ملح.</li>
+<li>اختر زيت الزيتون بكمية قليلة، وتجنّب السمنة والقلي العميق واللحوم المصنّعة والمخللات المالحة.</li>
+<li>اشرب الماء بانتظام وامشِ بعد الأكل حسب توجيه طبيبك.</li>
+<li>اتصل بالطوارئ فوراً عند ألم الصدر أو ضيق النفس أو أي نزيف غير معتاد.</li>
+</ul></div>
+<p class="mu" style="text-align:center;margin-top:28px">❤️ مطبخ القلب — لإبراهيم الشيخ علي</p>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
